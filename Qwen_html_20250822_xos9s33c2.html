@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSCADA - Интеллектуальная SCADA система</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap' rel='stylesheet'>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <div class="logo-icon">S</div>
+                    <div class="logo-text">
+                        <span>SmartSCADA</span>
+                        <div>Enterprise</div>
+                    </div>
+                </div>
+                
+                <div class="nav-menu">
+                    <button onclick="scrollToSection('features')">Возможности</button>
+                    <button onclick="scrollToSection('use-cases')">Кейсы</button>
+                    <button onclick="scrollToSection('gallery')">Галерея</button>
+                    <button onclick="scrollToSection('testimonials')">Отзывы</button>
+                    <button onclick="scrollToSection('pricing')">Тарифы</button>
+                </div>
+
+                <button class="menu-toggle" onclick="toggleMenu()">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu">
+            <button onclick="scrollToSection('features')">Возможности</button>
+            <button onclick="scrollToSection('use-cases')">Кейсы</button>
+            <button onclick="scrollToSection('gallery')">Галерея</button>
+            <button onclick="scrollToSection('testimonials')">Отзывы</button>
+            <button onclick="scrollToSection('pricing')">Тарифы</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="pulse-dot"></span>
+                    Новая эра промышленной автоматизации
+                </div>
+                
+                <h1>Интеллектуальная
+                    <span class="gradient-text"> SCADA</span>
+                    с BIM, ГИС и ИИ
+                </h1>
+                
+                <p class="hero-description">
+                    Комплексное решение для управления промышленными объектами, городской инфраструктурой 
+                    и транспортными системами с интеграцией современных технологий
+                </p>
+                
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="openModal('demo')">Запросить демо</button>
+                    <button class="btn-secondary" onclick="openModal('offer')">Запросить индивидуальное предложение</button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">Подключенных объектов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Системная надежность</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30%</div>
+                    <div class="stat-label">Снижение затрат</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Техническая поддержка</div>
+                </div>
+            </div>
+
+            <!-- 3D SCADA Visualization -->
+            <div class="visualization-container">
+                <div class="visualization">
+                    <canvas id="scadaCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ключевые возможности</h2>
+                <p>Наши технологии объединяют передовые подходы в области промышленной автоматизации, 
+                   геоинформационных систем и искусственного интеллекта для максимальной эффективности</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🏗️</div>
+                        <h3>BIM Интеграция</h3>
+                    </div>
+                    <p>Полная интеграция с BIM-моделями для точного мониторинга и управления инженерными системами зданий</p>
+                    <ul class="feature-list">
+                        <li><span></span>3D визуализация объектов</li>
+                        <li><span></span>Связь с CAD-системами</li>
+                        <li><span></span>Детализация инженерных сетей</li>
+                        <li><span></span>Реальное время обновления</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🗺️</div>
+                        <h3>ГИС-платформа</h3>
+                    </div>
+                    <p>Мощная геоинформационная система для визуализации инфраструктуры и анализа пространственных данных</p>
+                    <ul class="feature-list">
+                        <li><span></span>Картографическая визуализация</li>
+                        <li><span></span>Анализ пространственных данных</li>
+                        <li><span></span>Интеграция со спутниковыми снимками</li>
+                        <li><span></span>Геопространственный анализ</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🤖</div>
+                        <h3>ИИ-аналитика</h3>
+                    </div>
+                    <p>Продвинутые алгоритмы искусственного интеллекта для прогнозирования и оптимизации работы систем</p>
+                    <ul class="feature-list">
+                        <li><span></span>Прогнозирующее обслуживание</li>
+                        <li><span></span>Оптимизация энергопотребления</li>
+                        <li><span></span>Обнаружение аномалий</li>
+                        <li><span></span>Автоматические рекомендации</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="benefits-container">
+                <div class="benefits-content">
+                    <h3>Преимущества интеграции</h3>
+                    <div class="benefits-list">
+                        <div class="benefit-item">
+                            <span></span>
+                            <div>
+                                <h4>Цифровой двойник</h4>
+                                <p>Создание точной цифровой копии физического объекта с полной интеграцией всех систем</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <span></span>
+                            <div>
+                                <h4>Прогнозирующее обслуживание</h4>
+                                <p>ИИ-алгоритмы предсказывают возможные неисправности и планируют обслуживание</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <span></span>
+                            <div>
+                                <h4>Оптимизация ресурсов</h4>
+                                <p>Анализ данных для снижения энергопотребления и эксплуатационных расходов</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <span></span>
+                            <div>
+                                <h4>Мобильный доступ</h4>
+                                <p>Управление системами с любого устройства в любое время и в любом месте</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="benefits-visualization">
+                    <div class="vis-placeholder">
+                        <div class="vis-icon">📊</div>
+                        <p>Интерактивная панель управления</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section id="use-cases" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Отраслевые решения</h2>
+                <p>Наши технологии успешно применяются в различных сферах для повышения эффективности 
+                   и надежности управления инфраструктурой</p>
+            </div>
+
+            <div class="use-cases-grid">
+                <div class="use-case-card">
+                    <div class="use-case-image">🏙️</div>
+                    <h3>Умные города</h3>
+                    <p>Комплексное управление городской инфраструктурой в реальном времени</p>
+                    <div class="metrics">
+                        <div class="metric">
+                            <span>Энергоэффективность</span>
+                            <span class="metric-value">35%</span>
+                        </div>
+                        <div class="metric">
+                            <span>Снижение аварий</span>
+                            <span class="metric-value">60%</span>
+                        </div>
+                        <div class="metric">
+                            <span>Время реагирования</span>
+                            <span class="metric-value">90%</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary">Подробнее</button>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-image">🏭</div>
+                    <h3>Промышленные объекты</h3>
+                    <p>Оптимизация производственных процессов и предиктивное обслуживание</p>
+                    <div class="metrics">
+                        <div class="metric">
+                            <span>Производительность</span>
+                            <span class="metric-value">40%</span>
+                        </div>
+                        <div class="metric">
+                            <span>Простой оборудования</span>
+                            <span class="metric-value">75%</span>
+                        </div>
+                        <div class="metric">
+                            <span>Качество продукции</span>
+                            <span class="metric-value">25%</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary">Подробнее</button>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-image">🚗</div>
+                    <h3>Транспортные системы</h3>
+                    <p>Интегрированное управление транспортной инфраструктурой и логистикой</p>
+                    <div class="metrics">
+                        <div class="metric">
+                            <span>Пробки</span>
+                            <span class="metric-value">30%</span>
+                        </div>
+                        <div class="metric">
+                            <span>Эксплуатационные расходы</span>
+                            <span class="metric-value">45%</span>
+                        </div>
+                        <div class="metric">
+                            <span>Безопасность</span>
+                            <span class="metric-value">99.9%</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary">Подробнее</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Галерея SuperSCADA</h2>
+                <p>Посмотрите, как работает наша система в реальных условиях</p>
+            </div>
+
+            <div class="gallery-container">
+                <div class="gallery-slider" id="gallerySlider">
+                    <div class="gallery-item">
+                        <div class="gallery-thumbnail">BIM</div>
+                        <div class="gallery-content">
+                            <h3>BIM-моделирование объекта</h3>
+                            <p>Демонстрация интеграции BIM-моделей с SCADA-системой для управления инженерными системами здания</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-thumbnail">GIS</div>
+                        <div class="gallery-content">
+                            <h3>ГИС-платформа для городов</h3>
+                            <p>Интерактивная геоинформационная система для управления городской инфраструктурой</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-thumbnail">AI</div>
+                        <div class="gallery-content">
+                            <h3>ИИ-аналитика производственных процессов</h3>
+                            <p>Применение искусственного интеллекта для оптимизации промышленных процессов</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-thumbnail">DT</div>
+                        <div class="gallery-content">
+                            <h3>Цифровой двойник промышленного объекта</h3>
+                            <p>Создание и управление цифровым двойником промышленного предприятия</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-thumbnail">SC</div>
+                        <div class="gallery-content">
+                            <h3>Умный город: транспортная система</h3>
+                            <p>Интегрированное управление транспортной инфраструктурой умного города</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-thumbnail">PM</div>
+                        <div class="gallery-content">
+                            <h3>Прогнозирующее обслуживание оборудования</h3>
+                            <p>Система предиктивного обслуживания с использованием ИИ-алгоритмов</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-thumbnail">EE</div>
+                        <div class="gallery-content">
+                            <h3>Энергоэффективность зданий</h3>
+                            <p>Оптимизация энергопотребления коммерческих и жилых зданий</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-thumbnail">MN</div>
+                        <div class="gallery-content">
+                            <h3>Мониторинг инженерных сетей</h3>
+                            <p>Комплексный мониторинг всех инженерных систем объекта в реальном времени</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-thumbnail">MA</div>
+                        <div class="gallery-content">
+                            <h3>Мобильное приложение для управления</h3>
+                            <p>Управление системой с мобильных устройств через специальное приложение</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-thumbnail">ERP</div>
+                        <div class="gallery-content">
+                            <h3>Интеграция с ERP-системами</h3>
+                            <p>Синхронизация данных SCADA с корпоративными ERP-системами</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-thumbnail">AN</div>
+                        <div class="gallery-content">
+                            <h3>Аналитика и отчетность</h3>
+                            <p>Генерация автоматических отчетов и аналитических дашбордов</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-thumbnail">EM</div>
+                        <div class="gallery-content">
+                            <h3>Управление аварийными ситуациями</h3>
+                            <p>Система быстрого реагирования на аварийные ситуации и инциденты</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-thumbnail">WS</div>
+                        <div class="gallery-content">
+                            <h3>Оптимизация водоснабжения</h3>
+                            <p>Умная система управления водоснабжением и канализацией</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-thumbnail">HS</div>
+                        <div class="gallery-content">
+                            <h3>Теплоснабжение и отопление</h3>
+                            <p>Интеллектуальное управление системами теплоснабжения и отопления</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="slider-nav prev" onclick="prevSlide()">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <button class="slider-nav next" onclick="nextSlide()">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="slider-dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Что говорят наши клиенты</h2>
+                <p>Компании по всей России уже используют SmartSCADA для повышения эффективности 
+                   своих операций и снижения эксплуатационных расходов</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="testimonial-text">"После внедрения SmartSCADA мы сократили время на обслуживание объектов на 40% и значительно повысили надежность систем."</p>
+                    <div class="testimonial-info">
+                        <h4>Александр Петров</h4>
+                        <p>Директор по IT, ГК 'СтройИнжиниринг'</p>
+                        <span>ГК 'СтройИнжиниринг'</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="testimonial-text">"Интеграция BIM и ГИС-данных с ИИ-аналитикой позволила нам предсказывать аварии и планировать профилактическое обслуживание."</p>
+                    <div class="testimonial-info">
+                        <h4>Елена Сидорова</h4>
+                        <p>Главный инженер, 'Городские сети'</p>
+                        <span>Городские сети</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <p class="testimonial-text">"Система помогла оптимизировать транспортные потоки и снизить эксплуатационные расходы на 35% за первый год использования."</p>
+                    <div class="testimonial-info">
+                        <h4>Михаил Козлов</h4>
+                        <p>CTO, 'ТранспортСистемы'</p>
+                        <span>ТранспортСистемы</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Тарифные планы</h2>
+                <p>Гибкие тарифы для объектов любого масштаба и сложности</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Стандарт</h3>
+                    <div class="price">99 000 ₽<span>/месяц</span></div>
+                    <ul class="pricing-features">
+                        <li><span></span>До 500 точек мониторинга</li>
+                        <li><span></span>BIM-моделирование</li>
+                        <li><span></span>ГИС-визуализация</li>
+                        <li><span></span>Базовая ИИ-аналитика</li>
+                        <li><span></span>Техническая поддержка</li>
+                        <li><span></span>Мобильное приложение</li>
+                    </ul>
+                    <button class="btn-primary" onclick="openModal('offer')">Выбрать тариф</button>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Рекомендуем</div>
+                    <h3>Профессиональный</h3>
+                    <div class="price">249 000 ₽<span>/месяц</span></div>
+                    <ul class="pricing-features">
+                        <li><span></span>До 5000 точек мониторинга</li>
+                        <li><span></span>Расширенное BIM-моделирование</li>
+                        <li><span></span>ГИС-платформа с аналитикой</li>
+                        <li><span></span>Продвинутая ИИ-аналитика</li>
+                        <li><span></span>Приоритетная поддержка</li>
+                        <li><span></span>API доступ</li>
+                        <li><span></span>Кастомизация отчетов</li>
+                    </ul>
+                    <button class="btn-primary-white" onclick="openModal('offer')">Выбрать тариф</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Корпоративный</h3>
+                    <div class="price">индивидуально</div>
+                    <ul class="pricing-features">
+                        <li><span></span>Неограниченные точки</li>
+                        <li><span></span>Полная интеграция BIM</li>
+                        <li><span></span>Расширенная ГИС-платформа</li>
+                        <li><span></span>Кастомные ИИ-модели</li>
+                        <li><span></span>Выделенный менеджер</li>
+                        <li><span></span>Интеграция с ERP</li>
+                        <li><span></span>Облачные и локальные решения</li>
+                        <li><span></span>SLA 99.9%</li>
+                    </ul>
+                    <button class="btn-primary" onclick="openModal('offer')">Выбрать тариф</button>
+                </div>
+            </div>
+
+            <div class="pricing-footer">
+                <p>Все тарифы включают бесплатную установку и настройку системы</p>
+                <button class="btn-primary" onclick="openModal('offer')">Запросить индивидуальное предложение</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Button -->
+    <button id="feedback-btn" onclick="openFeedbackModal()">Помогите нам стать лучше для Вас</button>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Свяжитесь с нами</h2>
+                    <p>Готовы начать работу с SmartSCADA? Наши специалисты помогут подобрать 
+                       оптимальное решение для вашего объекта</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <p class="contact-label">Email</p>
+                            <p>info@smartscada.ru</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <p class="contact-label">Телефон</p>
+                            <p>+7 (495) 123-45-67</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <p class="contact-label">Адрес</p>
+                            <p>Москва, ул. Технологическая, 15</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Запросить консультацию</h3>
+                    <form>
+                        <div class="form-group">
+                            <label>Имя</label>
+                            <input type="text" placeholder="Ваше имя">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="Ваш email">
+                        </div>
+                        <div class="form-group">
+                            <label>Компания</label>
+                            <input type="text" placeholder="Название компании">
+                        </div>
+                        <div class="form-group">
+                            <label>Сообщение</label>
+                            <textarea rows="4" placeholder="Опишите вашу задачу..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Отправить запрос</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- Demo/Offer Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h3 id="modal-title">Запросить демо</h3>
+            <form>
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" placeholder="Ваше имя">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Ваш email">
+                </div>
+                <div class="form-group">
+                    <label>Компания</label>
+                    <input type="text" placeholder="Название компании">
+                </div>
+                <div class="form-group">
+                    <label>Сообщение</label>
+                    <textarea rows="4" placeholder="Опишите вашу задачу..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Отправить запрос</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div id="feedback-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeFeedbackModal()">&times;</button>
+            <h3>Помогите нам стать лучше для Вас</h3>
+            <p>Мы стремимся сделать SuperSCADA наиболее подходящей для Ваших задач и Вы можете повлиять на это.</p>
+            
+            <form>
+                <div class="form-group">
+                    <label>Оцените наше предложение</label>
+                    <div class="rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Расскажите, что Вас заинтересовало больше всего, а чего Вы не нашли?</label>
+                    <textarea rows="4" placeholder="Ваш комментарий..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Выберите род деятельности Вашей компании</label>
+                    <select>
+                        <option value="">Выберите вариант</option>
+                        <option value="dev">Девелопер</option>
+                        <option value="eng">Инжиниринг</option>
+                        <option value="des">Проектировщик</option>
+                        <option value="int">Интегратор</option>
+                        <option value="prod">Производство</option>
+                        <option value="gov">Государственные структуры</option>
+                        <option value="man">Управляющая компания</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-primary">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-icon">S</div>
+                        <span>SmartSCADA</span>
+                    </div>
+                    <p>Лидер в области интеллектуальных систем управления промышленной и городской инфраструктурой</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Продукт</h4>
+                    <ul>
+                        <li><a href="#">Возможности</a></li>
+                        <li><a href="#">Тарифы</a></li>
+                        <li><a href="#">Демо</a></li>
+                        <li><a href="#">Документация</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Компания</h4>
+                    <ul>
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Клиенты</a></li>
+                        <li><a href="#">Карьера</a></li>
+                        <li><a href="#">Блог</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="#">info@smartscada.ru</a></li>
+                        <li><a href="#">+7 (495) 123-45-67</a></li>
+                        <li><a href="#">Москва, ул. Технологическая, 15</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 SmartSCADA. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
